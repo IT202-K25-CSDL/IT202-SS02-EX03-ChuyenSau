@@ -1,0 +1,27 @@
+USE shop_db;
+
+DROP TABLE IF EXISTS ORDERS;
+DROP TABLE IF EXISTS CUSTOMERS;
+
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+    FullName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    Age INT CHECK (Age > 0)
+);
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY AUTO_INCREMENT,
+    
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    TotalAmount DECIMAL(19, 4) NOT NULL CHECK (TotalAmount >= 0),
+    
+    CustomerID INT NOT NULL,
+    
+    CONSTRAINT fk_order_customer 
+    FOREIGN KEY (CustomerID) REFERENCES CUSTOMERS(CustomerID)
+);
+
+describe customers;
+describe orders;
